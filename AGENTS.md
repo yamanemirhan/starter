@@ -14,6 +14,8 @@ preferences here. Keep one-off requests local to that output.
 
 ## Start here
 
+For questions about the project's technologies or versions, return a [read-only stack report](docs/tech-stack.md).
+
 1. Check the branch and local edits. Read the [roadmap](docs/roadmap.md), relevant design and task handoff. If an existing task is missing, check `git worktree list` and local branches before asking for context.
 2. For new or unclear behavior, [plan](docs/workflow.md#plan) in chat. **On approval, [record](docs/workflow.md#record) the decisions immediately**, even if coding starts later. Respect explicit read-only requests.
 3. When asked to build, [implement](docs/workflow.md#implement) the approved scope. For a small, clear fix, state the expected result and skip the design.

@@ -6,12 +6,14 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
+SKILL_LINKS = {
+    "grill-spec": ("docs/workflow.md#plan", "docs/workflow.md#record"),
+    "tech-stack": ("docs/tech-stack.md",),
+}
 FILES = (
     "README.md",
     "AGENTS.md",
     "CLAUDE.md",
-    ".agents/skills/grill-spec/SKILL.md",
-    ".claude/skills/grill-spec/SKILL.md",
     ".github/PULL_REQUEST_TEMPLATE.md",
     ".github/workflows/ci.yml",
     "docs/architecture.md",
@@ -19,6 +21,7 @@ FILES = (
     "docs/designs/TEMPLATE.md",
     "docs/roadmap.md",
     "docs/tasks/TEMPLATE.md",
+    "docs/tech-stack.md",
     "docs/workflow.md",
 )
 
@@ -50,7 +53,12 @@ def check():
         for folder in ("designs", "decisions", "tasks")
         for path in (ROOT / "docs" / folder).glob("*.md")
     }
-    for name in sorted(set(FILES) | records):
+    skills = {
+        f"{agent}/skills/{skill}/SKILL.md": links
+        for agent in (".agents", ".claude")
+        for skill, links in SKILL_LINKS.items()
+    }
+    for name in sorted(set(FILES) | records | set(skills)):
         path = ROOT / name
         text = path.read_text(encoding="utf-8") if path.is_file() else ""
         if not text.strip():
@@ -61,10 +69,9 @@ def check():
 
         if name == "CLAUDE.md" and "@AGENTS.md" not in text.splitlines():
             yield "CLAUDE.md must import @AGENTS.md"
-        if path.name == "SKILL.md":
-            for section in ("plan", "record"):
-                if f"](../../../docs/workflow.md#{section})" not in text:
-                    yield f"{name} must link to the shared {section} instructions"
+        for link in skills.get(name, ()):
+            if f"](../../../{link})" not in text:
+                yield f"{name} must link to {link}"
 
         for error in check_links(path, text):
             yield f"{name} has a {error}"

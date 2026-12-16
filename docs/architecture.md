@@ -6,6 +6,14 @@
 
 What does the system do? Which components own state and how does a request move between them?
 
+## Technology stack
+
+<!-- Record project choices only. Exclude tooling inherited from the starter.
+Use Planned or In use. Keep versions in project files and retired choices in decisions. -->
+
+| Technology | Purpose | Rationale | Status |
+| --- | --- | --- | --- |
+
 ## Contracts
 
 Which interfaces, data formats, permissions and failure modes must callers rely on?

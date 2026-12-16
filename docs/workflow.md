@@ -4,7 +4,8 @@
 
 1. Stay read-only. Inspect the [project](../AGENTS.md), [roadmap](roadmap.md), [architecture](architecture.md), relevant code, tests and history. Reuse decisions already made.
 2. Ask only about unresolved choices that change scope, risks or acceptance. Group up to four independent questions, recommend an answer for each and wait for replies.
-3. Draft a [short design](designs/TEMPLATE.md) in chat. Mark assumptions. Ask for approval and revise as needed. On approval, continue to [Record](#record).
+3. For a new project or stack change, ask about unresolved technology preferences, requirements and hosting, database or infrastructure limits. Offer to choose the stack. If delegated, recommend one option and explain its main trade-off.
+4. Draft a [short design](designs/TEMPLATE.md) in chat. Include proposed stack changes and assumptions. Ask for approval and revise as needed. On approval, continue to [Record](#record).
 
 ## Record
 
@@ -12,7 +13,7 @@ Approval triggers documentation, even when the user only says “Approved”.
 An explicit read-only request takes precedence. In that case, return the record in chat and say it is unsaved.
 
 1. In the task [worktree](#workspace), save or update `docs/designs/<slug>.md` with the approved scope and date before coding. Keep it as short as the [example](designs/EXAMPLE.md).
-2. On first approval, fill in the project section of [AGENTS.md](../AGENTS.md). Record agreed interfaces, boundaries and measurable constraints in [architecture](architecture.md). Distinguish planned components from running ones.
+2. On first approval, fill in the project section of [AGENTS.md](../AGENTS.md). Record boundaries, interfaces and constraints in [architecture](architecture.md). Add approved [technology choices](architecture.md#technology-stack) with their purpose and rationale. Mark unimplemented choices as planned. Keep versions in project files.
 3. Update the [roadmap](roadmap.md) with the design link, outcomes, owners, prerequisites and next action. Preserve agreed task IDs. For a parallel plan, prepare [handoffs](#handoff).
 4. Check the records and commit only the approved documentation locally. Report the worktree path, branch, design and commit. If saving or committing is restricted, identify what remains local or unsaved.
 
@@ -48,8 +49,9 @@ a new branch from that commit. Verify the branch, files and checks before resumi
 
 1. Reproduce bugs first. Implement one behavior at a time and verify each acceptance criterion with a test or a reproducible manual check.
 2. Update affected usage, setup and contracts within your ownership. For a consequential trade-off, record [why](decisions/TEMPLATE.md) in `docs/decisions/<slug>.md`. Link it from the architecture and any decision it supersedes.
-3. Run [checks](#configure-checks). Diagnose failures, fix those in scope and rerun. Keep unresolved issues visible. Inspect the diff and untracked files.
-4. Prepare a [PR description](../.github/PULL_REQUEST_TEMPLATE.md) with the design or expected fix, evidence and remaining risks. Record pending review separately from completed work.
+3. When adopting, replacing or removing technology, update the [stack table](architecture.md#technology-stack) in the same change. Mark use only when code or configuration supports it. Parallel workers hand shared edits to the coordinator.
+4. Run [checks](#configure-checks). Diagnose failures, fix those in scope and rerun. Keep unresolved issues visible. Inspect the diff and untracked files.
+5. Prepare a [PR description](../.github/PULL_REQUEST_TEMPLATE.md) with the design or expected fix, evidence and remaining risks. Record pending review separately from completed work.
 
 ## Review
 
