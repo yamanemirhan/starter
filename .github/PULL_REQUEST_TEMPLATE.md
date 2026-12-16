@@ -1,12 +1,11 @@
-## Change
+## Outcome
 
-<!-- What can the user do now? Link the design in this branch or explain why the change is small. -->
+<!-- Link the task and design, or state the expected behavior for a small fix. -->
 
-## Verification
+## Evidence
 
-<!-- Map each acceptance criterion to a test or reproduction step and its result. -->
-<!-- Include the commands run, failures and any checks skipped with reasons. -->
+<!-- Give a test or reproduction result per criterion. Name skipped checks and blockers. -->
 
-## Risk
+## Handoff
 
-<!-- Note compatibility, rollout or recovery steps if relevant. Remove this section otherwise. -->
+<!-- Link updated records. Flag shared changes for the coordinator, risks and the next action. Omit if none. -->

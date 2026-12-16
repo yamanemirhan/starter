@@ -2,20 +2,25 @@
 
 ## Project
 
-This repository provides a development workflow for new projects. It has no
-application code yet. The workflow lives in [docs/workflow.md](docs/workflow.md).
+This starter provides a [feature workflow](docs/workflow.md). On first approval,
+replace this paragraph with the project goal, constraints and a short code map.
+Add setup and test locations as they become known.
 
-## Choose the path
+## Preferences
 
-- **Feature, ambiguous request or change to a public contract** — Follow [Plan](docs/workflow.md#plan). Wait for the user's approval before editing.
-- **Approved design** — Start at [Implement](docs/workflow.md#implement). Revisit the design if the scope or observable behavior changes.
-- **Small, well-defined fix** — State the expected result and go straight to [Implement](docs/workflow.md#implement).
-- **Review request** — Follow [Review](docs/workflow.md#review) and report findings without editing.
+Write project records and reports in English by default. Use the requested
+language, audience and format for the specified scope. Save ongoing project
+preferences here. Keep one-off requests local to that output.
 
-## Verification
+## Start here
 
-Run `python3 scripts/check_template.py` after workflow changes (`py scripts/check_template.py` on Windows).
-With the first application change, [configure project checks](docs/workflow.md#configure-checks).
-For application changes, run the verification script configured in [CI](.github/workflows/ci.yml).
-Report the exact commands and results, including anything blocked or unconfigured.
-Keep credentials out of files, logs and review notes.
+1. Check the branch and local edits. Read the [roadmap](docs/roadmap.md), relevant design and task handoff. If an existing task is missing, check `git worktree list` and local branches before asking for context.
+2. For new or unclear behavior, [plan](docs/workflow.md#plan) in chat. **On approval, [record](docs/workflow.md#record) the decisions immediately**, even if coding starts later. Respect explicit read-only requests.
+3. When asked to build, [implement](docs/workflow.md#implement) the approved scope. For a small, clear fix, state the expected result and skip the design.
+4. For parallel work or a change of agent, follow [Handoff](docs/workflow.md#handoff). For review only, [report findings](docs/workflow.md#review) without editing.
+
+## Before stopping
+
+- On every change or pause, [update the records](docs/workflow.md#updates) without waiting for a reminder. Summarize the outcome, evidence and next step. Keep read-only tasks in chat.
+- After edits, run `python3 scripts/check_template.py` (`py scripts/check_template.py` on Windows) and applicable [project checks](docs/workflow.md#configure-checks). Report any gaps.
+- Keep secrets, unnecessary personal data and chat transcripts out of records. Push, open a PR or send a report only when authorized.

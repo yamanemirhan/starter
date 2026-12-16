@@ -1,4 +1,4 @@
-"""Check the starter's entry points and relative Markdown links offline."""
+"""Check workflow entry points and links in project records offline."""
 
 import re
 import sys
@@ -14,8 +14,12 @@ FILES = (
     ".claude/skills/grill-spec/SKILL.md",
     ".github/PULL_REQUEST_TEMPLATE.md",
     ".github/workflows/ci.yml",
-    "docs/workflow.md",
+    "docs/architecture.md",
+    "docs/decisions/TEMPLATE.md",
     "docs/designs/TEMPLATE.md",
+    "docs/roadmap.md",
+    "docs/tasks/TEMPLATE.md",
+    "docs/workflow.md",
 )
 
 
@@ -41,7 +45,12 @@ def check_links(path, text):
 
 
 def check():
-    for name in FILES:
+    records = {
+        path.relative_to(ROOT).as_posix()
+        for folder in ("designs", "decisions", "tasks")
+        for path in (ROOT / "docs" / folder).glob("*.md")
+    }
+    for name in sorted(set(FILES) | records):
         path = ROOT / name
         text = path.read_text(encoding="utf-8") if path.is_file() else ""
         if not text.strip():
@@ -52,8 +61,10 @@ def check():
 
         if name == "CLAUDE.md" and "@AGENTS.md" not in text.splitlines():
             yield "CLAUDE.md must import @AGENTS.md"
-        if path.name == "SKILL.md" and "docs/workflow.md#plan" not in text:
-            yield f"{name} must link to the shared planning instructions"
+        if path.name == "SKILL.md":
+            for section in ("plan", "record"):
+                if f"](../../../docs/workflow.md#{section})" not in text:
+                    yield f"{name} must link to the shared {section} instructions"
 
         for error in check_links(path, text):
             yield f"{name} has a {error}"
@@ -63,4 +74,4 @@ if __name__ == "__main__":
     errors = list(check())
     if errors:
         sys.exit("\n".join(errors))
-    print("Template files and links passed.")
+    print("Workflow files and record links passed.")
