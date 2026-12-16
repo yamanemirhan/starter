@@ -6,3 +6,4 @@ Use Ready, Active, Blocked, Review or Done. Record evidence for Done and an unbl
 
 | ID | Outcome | Owner | Depends on | State | Evidence or next step |
 | --- | --- | --- | --- | --- | --- |
+| TS | [Technology stack report](designs/tech-stack.md) | Codex | None | Active | Verify read-only behavior in both agents. |
