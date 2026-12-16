@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      VERIFY_SCRIPT: "" # Set to scripts/verify.sh with the first application change.
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check template files and links
+        run: python3 scripts/check_template.py
+
+      - name: Report unconfigured project checks
+        if: env.VERIFY_SCRIPT == ''
+        run: |
+          echo "::notice::Template only. No project checks are configured."
+          echo 'Build, tests and lint were skipped. Set `VERIFY_SCRIPT` to enable them.' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Build, test and lint
+        if: env.VERIFY_SCRIPT != ''
+        run: |
+          if ! grep -qE '^[[:space:]]*[^#[:space:]]' "$VERIFY_SCRIPT"; then
+            echo "::error::The project verification script is missing or empty."
+            exit 1
+          fi
+          bash -euo pipefail "$VERIFY_SCRIPT"

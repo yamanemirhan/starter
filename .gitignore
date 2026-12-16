@@ -1,0 +1,13 @@
+# Local configuration
+.env
+.env.*
+!.env.example
+!.env.*.example
+.claude/settings.local.json
+CLAUDE.local.md
+AGENTS.override.md
+
+# Local workspaces
+.worktrees/
+.DS_Store
+Thumbs.db
